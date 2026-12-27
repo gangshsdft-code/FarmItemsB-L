@@ -5,7 +5,6 @@ local TeleportService = game:GetService("TeleportService")
 local LocalPlayer = Players.LocalPlayer
 local LocalCharacter
 
-local MainMenu = workspace:WaitForChild("MainMenu")
 local WorldItems = workspace:WaitForChild("WorldItems")
 
 if WorldItems:GetAttribute("FindItemExecuted") ~= nil then
@@ -28,18 +27,18 @@ local Items = {"ABN_RebreatherMask"}
 
 queueteleport = queue_on_teleport or (syn and syn.queue_on_teleport) or (fluxus and fluxus.queue_on_teleport)
 
-local function CreateSound(SoundId:string,PlaybackSpeed:number,Volume:number,AddToDebris:boolean)
-	local Sound = Instance.new("Sound",game.CoreGui)
+local function CreateSound(SoundId: string, PlaybackSpeed: number, Volume: number)
+	local Sound = Instance.new("Sound", game.CoreGui)
 	Sound.SoundId = SoundId
 	Sound.PlaybackSpeed = PlaybackSpeed
 	Sound.Volume = Volume
-	print(Sound.TimeLength)
 	return Sound
 end
 
 local function StayInServer()
 	ShouldStayInServer = true
-	local Sound = CreateSound("rbxassetid://89421399531250",1,7.5)
+
+	local Sound = CreateSound("rbxassetid://89421399531250", 1, 7.5)
 	Sound:Play()
 end
 
@@ -58,8 +57,10 @@ local function ResetTimer()
 	if ShouldStayInServer == true then
 		return
 	end
+
 	ResetIterations += 1
 	print("Reset timer. (" .. ResetIterations .. ")")
+
 	FindItems()
 	CurrentTimer = Timer
 end
@@ -67,34 +68,31 @@ end
 local function InitializePlayer()
 	FindItems()
 	CurrentTimer = SearchTimer
-	local PlayerGui = LocalPlayer.PlayerGui
-	local Menu = PlayerGui:WaitForChild("TeamSelect_Menu")
-	local MainMusic = Menu.LocalScript.Music.Music_Main
-	MainMusic.Playing = false
-	MainMusic:GetPropertyChangedSignal("Playing"):Connect(function()
-		if MainMusic.Playing ~= false then
-			MainMusic.Playing = false
-		end
-	end)
-	MainMenu.XmasMenu.Model.HowlingWind.Sound.Playing = false
-	ReplicatedStorage.MainMenu.XmasMenu.Model.HowlingWind.Sound.Playing = false
-	MainMenu.TV.Screen.Static.Playing = false
+
 	Players.PlayerAdded:Connect(function(NewPlayer)
 		if ShouldStayInServer == false then
 			local DisplayName = ""
+
 			if NewPlayer.Name ~= NewPlayer.DisplayName then
-				DisplayName = "@".. NewPlayer.DisplayName
+				DisplayName = "@" .. NewPlayer.DisplayName
 			end
-			local Sound = CreateSound("rbxassetid://138365624960402",1,7.5)
+
+			local Sound = CreateSound("rbxassetid://138365624960402", 1, 7.5)
 			Sound:Play()
-			LocalPlayer:Kick("Player joined: ".. NewPlayer.Name .. " " .. DisplayName .." | You have been kicked to avoid being spotted.")
+
+			LocalPlayer:Kick(
+				"Player joined: " .. NewPlayer.Name .. " " .. DisplayName ..
+				" | You have been kicked to avoid being spotted."
+			)
 		elseif ShouldStayInServer == true then
-			local Sound = CreateSound("rbxassetid://8426701399",1,7.5)
+			local Sound = CreateSound("rbxassetid://8426701399", 1, 7.5)
 			Sound:Play()
 		end
 	end)
+
 	LocalPlayer.CharacterAdded:Connect(function(Character)
 		LocalCharacter = Character
+
 		local Animate_Human = LocalCharacter:WaitForChild("Animate_Human")
 		Animate_Human.Enabled = false
 	end)
@@ -108,6 +106,7 @@ Temp.ChildAdded:Connect(function(NewInstance)
 				return
 			end
 		end
+
 		ResetTimer()
 	end
 end)
@@ -126,16 +125,16 @@ task.spawn(function()
 			if ShouldStayInServer ~= false then
 				break
 			end
+
 			if #Players:GetChildren() <= 1 then
 				LocalPlayer:Kick("\nRejoining...")
 				task.wait(0.5)
 				TeleportService:Teleport(game.PlaceId, LocalPlayer, nil)
 			end
+
 			break
 		end
+
 		CurrentTimer -= 1
 	end
 end)
-
---game:GetService("ReplicatedStorage").MainMenu.XmasMenu.Model.HowlingWind.Sound
---workspace.MainMenu.TV.Screen.Static
