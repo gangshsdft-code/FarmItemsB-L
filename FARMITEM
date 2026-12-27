@@ -24,7 +24,7 @@ local SearchTimer = 15
 local CurrentTimer = Timer
 
 local ResetIterations = 0
-local Items = {"Pale Key"}
+local Items = {"ABN_RebreatherMask"}
 
 queueteleport = queue_on_teleport or (syn and syn.queue_on_teleport) or (fluxus and fluxus.queue_on_teleport)
 
