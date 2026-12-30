@@ -37,7 +37,7 @@ end
 
 local function StayInServer()
 	ShouldStayInServer = true
-
+	ReplicatedStorage:WaitForChild("RequestTeam"):InvokeServer("Survivor",0)
 	local Sound = CreateSound("rbxassetid://89421399531250", 1, 7.5)
 	Sound:Play()
 end
